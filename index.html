@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#10111a">
+    <meta name="description" content="A personal coding and writing assistant powered by the Gemini API free tier.">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <title>Orbit — Your coding assistant</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Orbit home">
+          <span class="brand-mark" aria-hidden="true">O</span>
+          <span>orbit<span class="brand-period">.</span></span>
+        </a>
+        <div class="topbar-actions">
+          <span class="connection-status" id="connection-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            Free model
+          </span>
+          <button class="icon-button" id="install-button" type="button" hidden aria-label="Install Orbit" title="Install app">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 16v4h14v-4"/></svg>
+          </button>
+          <button class="icon-button" id="settings-button" type="button" aria-label="API key settings" title="API key settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1a1.8 1.8 0 0 1-2.5 2.5l-.1-.1a1.8 1.8 0 0 0-3 .9v.2a1.8 1.8 0 0 1-3.6 0v-.2a1.8 1.8 0 0 0-3-.9l-.1.1a1.8 1.8 0 0 1-2.5-2.5l.1-.1a1.8 1.8 0 0 0-.9-3H3.7a1.8 1.8 0 0 1 0-3.6h.2a1.8 1.8 0 0 0 .9-3l-.1-.1a1.8 1.8 0 0 1 2.5-2.5l.1.1a1.8 1.8 0 0 0 3-.9v-.2a1.8 1.8 0 0 1 3.6 0V2a1.8 1.8 0 0 0 3 .9l.1-.1a1.8 1.8 0 0 1 2.5 2.5l-.1.1a1.8 1.8 0 0 0 .9 3h.2a1.8 1.8 0 0 1 0 3.6h-.2a1.8 1.8 0 0 0-.9 3Z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="hero">
+          <p class="eyebrow"><span class="sparkle" aria-hidden="true">✳</span> YOUR PERSONAL AI WORKSPACE</p>
+          <h1>Make something<br><span>remarkable.</span></h1>
+          <p class="hero-copy">A cloud-powered partner for your next idea, line of code, or first draft.</p>
+        </section>
+
+        <section class="chat-card" aria-label="Chat with Orbit">
+          <div class="chat-toolbar">
+            <div class="model-label">
+              <span class="model-icon" aria-hidden="true">✳</span>
+              <span><strong>Gemini Helium</strong><small>Free API tier · Google</small></span>
+            </div>
+            <div class="toolbar-actions">
+              <button class="text-button" id="download-button" type="button" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg>
+                Export
+              </button>
+              <button class="text-button" id="clear-button" type="button" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>
+                New chat
+              </button>
+            </div>
+          </div>
+
+          <div class="messages" id="messages" aria-live="polite" aria-relevant="additions text">
+            <div class="welcome" id="welcome">
+              <div class="welcome-orb" aria-hidden="true"><span>✳</span></div>
+              <h2>What are we working on?</h2>
+              <p>Ask a question, build an app, debug some code, or get a draft started.</p>
+              <div class="suggestions">
+                <button class="suggestion" type="button" data-prompt="Build a responsive landing page for a local coffee shop using HTML and CSS.">Build a website <span>↗</span></button>
+                <button class="suggestion" type="button" data-prompt="Explain recursion in programming with a simple example.">Explain a concept <span>↗</span></button>
+                <button class="suggestion" type="button" data-prompt="Help me brainstorm and outline a short story about an unexpected discovery.">Write something <span>↗</span></button>
+              </div>
+            </div>
+          </div>
+
+          <form class="composer" id="chat-form">
+            <div class="mode-row" role="group" aria-label="Assistant mode">
+              <button class="mode-button active" type="button" data-mode="code">⌘ <span>Code</span></button>
+              <button class="mode-button" type="button" data-mode="write">✎ <span>Write</span></button>
+              <button class="mode-button" type="button" data-mode="ask">◌ <span>Ask</span></button>
+              <span class="mode-hint" id="mode-hint">Build, debug, or understand code</span>
+            </div>
+            <div class="attachment-list" id="attachment-list" hidden></div>
+            <label class="sr-only" for="message-input">Message Orbit</label>
+            <textarea id="message-input" rows="1" placeholder="Describe what you want to make..." required></textarea>
+            <div class="composer-footer">
+              <div class="composer-tools">
+                <label class="attach-button" for="file-input" title="Attach text or code files">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 12.5 5.7-5.7a3.2 3.2 0 0 1 4.5 4.5l-7.8 7.8a5 5 0 0 1-7.1-7.1l7.8-7.8"/></svg>
+                  <span>Add files</span>
+                </label>
+                <input id="file-input" type="file" multiple hidden>
+                <span class="privacy-note">Your prompts are sent to Google Gemini.</span>
+              </div>
+              <button class="send-button" id="send-button" type="submit" aria-label="Send message">
+                <span>Send</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <p class="footnote">
+          Free-tier limits and model availability can change. <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener noreferrer">View Gemini pricing</a>
+          <span aria-hidden="true">·</span> <a href="https://ai.google.dev/gemini-api/docs/terms" target="_blank" rel="noopener noreferrer">Data terms</a>
+        </p>
+      </main>
+    </div>
+
+    <dialog class="settings-dialog" id="settings-dialog" aria-labelledby="settings-title">
+      <form method="dialog" class="dialog-close-row">
+        <button class="icon-button close-button" aria-label="Close settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </form>
+      <div class="settings-icon" aria-hidden="true">✳</div>
+      <p class="eyebrow">ONE-TIME SETUP PER DEVICE</p>
+      <h2 id="settings-title">Connect your free model</h2>
+      <p class="dialog-copy">Create a Gemini API key in Google AI Studio, then paste it below. Orbit sends your prompts and attached text to Google to generate answers.</p>
+      <a class="key-link" href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">
+        Get a free API key <span aria-hidden="true">↗</span>
+      </a>
+      <label class="field-label" for="api-key">Gemini API key</label>
+      <div class="key-input-row">
+        <input id="api-key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your API key">
+        <button class="text-button" id="toggle-key" type="button">Show</button>
+      </div>
+      <label class="remember-row">
+        <input id="remember-key" type="checkbox">
+        <span>Remember on this device</span>
+      </label>
+      <p class="security-note">The key is only saved in this browser if you choose to remember it. Use only a host you trust and never enter your key on a shared device. The app files never contain your key.</p>
+      <div class="dialog-actions">
+        <button class="text-button" id="forget-key" type="button">Forget key</button>
+        <button class="primary-button" id="save-settings" type="button">Save on this device</button>
+      </div>
+      <p class="dialog-feedback" id="settings-feedback" role="status"></p>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js" defer></script>
+  </body>
+</html>
