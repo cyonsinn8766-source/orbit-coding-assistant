@@ -5,8 +5,8 @@ Orbit is a small installable web app for Android and desktop. It uses Google's G
 ## Get started
 
 1. Open [Google AI Studio's API key page](https://aistudio.google.com/app/apikey), sign in, and create an API key for the Gemini Developer API. Google may require account, location, or project verification.
-2. Publish the files to a static HTTPS host you control. The source files are public on a static site, but they do not contain your key. Do not commit your API key or add it to these files.
-3. Open your hosted app, select the settings icon, and paste your key. By default, the key stays in memory only. Choose **Remember on this device** to store it in that browser's local storage.
+2. In this repository's [Pages settings](https://github.com/cyonsinn8766-source/orbit-coding-assistant/settings/pages), choose **GitHub Actions** under **Build and deployment** and save. GitHub requires this one-time owner action; the workflow token cannot enable Pages itself.
+3. After the workflow succeeds, open `https://cyonsinn8766-source.github.io/orbit-coding-assistant/`. The source files are public, but they do not contain your API key. Do not commit your key or add it to these files.
 4. Open the same HTTPS URL on your Android phone and computer. Add it to the Android home screen from Chrome's menu; on desktop, use the browser's install-app control if available. Enter the key separately on each device.
 
 The page shell can open offline after its first visit, but AI responses need an internet connection. Chats stay in memory and are not synchronized between devices. Use **Export** to save a Markdown transcript.
